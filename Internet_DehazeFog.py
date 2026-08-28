@@ -16,7 +16,7 @@ def Dark_img(image):    # 此处返回的是灰度图
     for h in range(min_img.shape[0]):
         for w in range(min_img.shape[1]):
             for c in range(min_img.shape[2]):
-                min_img[h, w, c] = np.min(min_img[h, w, c:c + 3])
+                min_img[h, w, c] = np.min(min_img[h, w, :])
     '''再进行一个最小值滤波 方盒大小为15'''
     dark_img = np.copy(min_img)
     dark_img = cv2.cvtColor(dark_img, cv2.COLOR_BGR2GRAY)
